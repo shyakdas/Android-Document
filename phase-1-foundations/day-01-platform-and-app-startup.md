@@ -15,15 +15,15 @@ Almost every "advanced" Android topic (cold start time, process death, ANRs, Bin
 ```mermaid
 flowchart TB
     subgraph Apps["Apps (each in its own Linux process + UID)"]
-        A1[Your app]
-        A2[Launcher]
-        A3[System UI]
+        A1["Your app"]
+        A2["Launcher"]
+        A3["System UI"]
     end
     subgraph FW["Java/Kotlin API Framework"]
-        F1[ActivityManagerService / ActivityTaskManagerService]
-        F2[PackageManagerService]
-        F3[WindowManagerService]
-        F4[Content providers, Notification, Location…]
+        F1["ActivityManagerService / ActivityTaskManagerService"]
+        F2["PackageManagerService"]
+        F3["WindowManagerService"]
+        F4["Content providers, Notification, Location..."]
     end
     subgraph RT["Runtime + native libs"]
         R1["ART (AOT + JIT + profiles)"]
@@ -43,11 +43,11 @@ Key idea: **system services live in a different process (`system_server`)**. You
 
 ```mermaid
 flowchart LR
-    BR[Boot ROM] --> BL[Bootloader] --> KER[Linux kernel] --> INIT["init (pid 1)<br/>parses init.rc"]
+    BR[Boot ROM] --> BL[Bootloader] --> KER[Linux kernel] --> INIT["init (pid 1)<br>parses init.rc"]
     INIT --> SM[servicemanager]
     INIT --> SF[surfaceflinger]
-    INIT --> Z["Zygote (app_process)<br/>preloads classes + resources"]
-    Z -->|fork| SS["system_server<br/>AMS, ATMS, PMS, WMS…"]
+    INIT --> Z["Zygote (app_process)<br>preloads classes + resources"]
+    Z -->|fork| SS["system_server<br>AMS, ATMS, PMS, WMS..."]
     Z -->|fork on demand| APP[App processes]
 ```
 
@@ -61,16 +61,16 @@ sequenceDiagram
     participant App as New app process
     L->>ATMS: startActivity(intent) [Binder]
     ATMS->>ATMS: resolve intent (PMS), check permissions, create ActivityRecord/Task
-    ATMS->>Z: process not running → start process (args over zygote socket)
+    ATMS->>Z: process not running, so request a new process (args over zygote socket)
     Z->>App: fork() (copy-on-write)
     App->>App: ActivityThread.main(): Looper.prepareMainLooper()
     App->>ATMS: attachApplication(IApplicationThread) [Binder]
     ATMS->>App: bindApplication(...) [oneway Binder]
-    App->>App: makeApplication → attachBaseContext → ContentProviders.onCreate → Application.onCreate
+    App->>App: makeApplication, attachBaseContext, ContentProviders onCreate, Application onCreate
     ATMS->>App: scheduleTransaction(LaunchActivityItem + ResumeActivityItem)
-    App->>App: Activity.attach (PhoneWindow) → onCreate → onStart → onResume
-    App->>App: WindowManager.addView → ViewRootImpl → first traversal + draw
-    App-->>ATMS: first frame drawn → "Displayed" logged
+    App->>App: Activity.attach (PhoneWindow), then onCreate, onStart, onResume
+    App->>App: WindowManager.addView, ViewRootImpl, first traversal and draw
+    App-->>ATMS: first frame drawn, Displayed time logged
 ```
 
 ---

@@ -80,12 +80,12 @@
 
 ```mermaid
 flowchart LR
-    P1["🧱 Phase 1<br/>Foundations<br/>Days 1–10"]
-    P2["🟣 Phase 2<br/>Kotlin + Concurrency<br/>Days 11–20"]
-    P3["🎨 Phase 3<br/>UI: Views → Compose<br/>Days 21–30"]
-    P4["🏛️ Phase 4<br/>Architecture + Data<br/>Days 31–42"]
-    P5["🛡️ Phase 5<br/>Quality + Perf + Security<br/>Days 43–50"]
-    P6["🏗️ Phase 6<br/>System Design<br/>Days 51–60"]
+    P1["Phase 1<br>Foundations<br>Days 1-10"]
+    P2["Phase 2<br>Kotlin + Concurrency<br>Days 11-20"]
+    P3["Phase 3<br>UI: Views to Compose<br>Days 21-30"]
+    P4["Phase 4<br>Architecture + Data<br>Days 31-42"]
+    P5["Phase 5<br>Quality + Perf + Security<br>Days 43-50"]
+    P6["Phase 6<br>System Design<br>Days 51-60"]
     P1 --> P2 --> P3 --> P4 --> P5 --> P6
     style P1 fill:#3DDC84,color:#000
     style P2 fill:#7F52FF,color:#fff
