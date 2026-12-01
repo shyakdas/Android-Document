@@ -2,6 +2,8 @@
 
 > **Phase 1: Foundations** · 90 min · Prerequisites: none · [⬅ Back to roadmap](../README.md)
 
+> 📒 **Teacher-style notes with diagrams:** [Part 1: Platform stack and boot](notes/day-01-part-1-notes.md)
+
 ## Why it matters
 
 Almost every "advanced" Android topic (cold start time, process death, ANRs, Binder, memory pressure, why `Application.onCreate` runs twice in a multi-process app) traces back to one question: **what actually happens between tapping an icon and your first frame?** If you can draw this from memory, you can reason about the rest.
