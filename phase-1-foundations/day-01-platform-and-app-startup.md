@@ -201,15 +201,30 @@ Answer in the thread. I will review each answer and push back where a senior int
 4. Why does Android fork new apps from Zygote instead of starting a fresh ART instance? What is shared after the fork, and what breaks that sharing?
 5. `ActivityThread` is "not a thread". What is it, and how does a call from `system_server` end up as `onCreate` on your main thread?
 
-**Senior / deep dive**
+**Staff**
 6. Your app has a `:sync` process for a service. Crash reporting shows the database being opened twice and occasional `SQLiteDatabaseLockedException`. Explain the cause and two ways to fix it.
 7. A PM says cold start went from 600 ms to 1.4 s after adding three SDKs, none of which you call at startup. How do you find out where the time went, and how do you fix it without removing the SDKs?
 8. Explain how Baseline Profiles improve startup, in terms of what ART does with and without them.
 9. A user leaves your app on a form screen, opens the camera for 10 minutes, and comes back. The form is restored but your `UserSession` singleton is null and the app crashes. Explain exactly what happened at the process level and how you design against it.
 
+10. You own startup performance for an app with 40 feature teams, and every team wants its SDK initialized "early". Design the policy, tooling and CI guardrails that keep cold start under budget for the next two years. How do you get teams to adopt it without being able to order them to?
+
 ---
 
-## 7. Further reading
+## 7. Build it yourself
+
+**Lab: trace and budget your own cold start.**
+
+1. In `labs/day-01/`, create a small app with an `Application`, two `ContentProvider`s that each sleep 150 ms, and one `Activity`.
+2. Measure with `adb shell am start -W` (10 runs, report the median) and capture a Perfetto trace. Find `bindApplication` and `activityStart` slices.
+3. Replace the providers with one `androidx.startup` initializer that runs lazily, and measure again.
+4. Add a startup budget check: a Macrobenchmark `StartupTimingMetric` test that fails if the median goes above a threshold you choose.
+
+Write down the before and after numbers. You will reuse this setup on Day 69.
+
+---
+
+## 8. Further reading
 
 - [Platform architecture](https://developer.android.com/guide/platform)
 - [App startup time](https://developer.android.com/topic/performance/vitals/launch-time)
