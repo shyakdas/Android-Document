@@ -30,6 +30,7 @@
 - [Phase 9 · Staff leadership and the interview loop](#phase-9)
 - [The Staff bar](#staff-bar)
 - [Official docs coverage map](#coverage)
+- [Gap check: missing or thin topics](#gaps)
 - [Sources](#sources)
 
 ---
@@ -396,6 +397,40 @@ Every top-level section of [developer.android.com](https://developer.android.com
 | Accessibility and localization | 30, 81 |
 | AI | 82 |
 | Games, Health Connect | Out of scope (say if you want a day for either) |
+
+---
+
+<a id="gaps"></a>
+
+## 🕳️ Gap check: topics that are missing or thin
+
+A review of this roadmap against a full basic-to-advanced Android path (Dec 2026). Days 1–102 are strong on internals, Media3 and Staff skills. These are the places where a topic is missing, squeezed into another day, or only appears inside a system design problem. Each row suggests where it could go, without renumbering the plan.
+
+**Missing**
+
+| Topic | Why it matters | Suggested home |
+|---|---|---|
+| **Resources and configuration** | Qualifiers, `values-*`, density buckets, configuration changes vs recreation, `android:configChanges` trade-offs | Add to Day 3, or a new Phase 1 day |
+| **Coroutine channels and sync primitives** | `Channel` types, `produce`, `select`, `Mutex`, `Semaphore`, fan-in/fan-out; common in "build a rate limiter / downloader" asks | Add to Day 15, or a "Coroutines 4" day in Phase 2 |
+| **Flow error handling and combining** | `catch`, `retry`/`retryWhen`, `combine`, `zip`, `flatMapLatest`/`Merge`/`Concat`, backpressure in practice | Day 17 is already full; split into "Flow 3" |
+| **Compose and View interop** | `ComposeView`, `AndroidView`, `ViewCompositionStrategy`, incremental migration of a real screen | Day 29 or Day 30 (Day 100 covers the plan, not the code) |
+| **Compose state patterns** | State hoisting, `CompositionLocal`, `rememberSaveable`, state holders vs ViewModel | Day 25 or 26 |
+| **Static analysis and custom lint** | Android Lint custom rules, Detekt, ktlint, enforcing module rules in CI | Day 78 or 79 |
+| **Real-time networking** | WebSockets (OkHttp), SSE, GraphQL (Apollo), gRPC on Android, as code rather than only as design choices | Day 37 (today they only appear on Days 87 and 92) |
+| **Debugging toolkit** | `adb`, Layout Inspector, Database Inspector, Network Inspector, Android Studio profilers, StrictMode | A short section in Day 1 or Day 24 |
+| **Crash and ANR handling in code** | `UncaughtExceptionHandler`, ANR traces, Crashlytics, symbolication with R8 mapping files | Day 71 (Day 94 covers the platform, not the app side) |
+
+**Thin: one day carrying several days of material**
+
+| Day | What is squeezed | Suggestion |
+|---|---|---|
+| 67 Testing | Unit tests (JUnit, MockK, Turbine), Robolectric, Espresso, Compose UI tests, screenshot tests, flaky-test policy, all in one day | Split into "Testing 1: unit + coroutines/Flow" and "Testing 2: UI, screenshot, at scale" |
+| 39 Offline-first | Paging 3 shares the day with sync and CRDTs | Move Paging 3 to Day 38 or its own slot |
+| 34 DI | Dagger graph internals, Hilt scopes, Hilt testing (`@TestInstallIn`), Koin comparison | Add Hilt testing to Day 67 |
+| 38 Storage | Room migrations and testing, relations, FTS | Note migrations explicitly in key ideas |
+| 11–12 Kotlin | Starts at `inline`/`reified`; no pass over Kotlin basics for a true beginner | Optional "Day 0" Kotlin and Android Studio refresher |
+
+**Out of scope today:** Games and Health Connect (see the coverage map).
 
 ---
 
